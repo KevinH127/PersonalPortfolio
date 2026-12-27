@@ -11,7 +11,6 @@ export const DEV = import.meta.env.DEV;
 export type SectionKey = "education" | "experience" | "projects" | "other";
 
 export interface Item extends Entry {
-  kind: string;
   section: SectionKey;
   onResume: boolean;
 }
@@ -20,10 +19,9 @@ export interface SkillItem {
   id: string;
   name: string;
   label: string;
-  group: string;
   /** Printed in the resume's Technical Skills list. */
   listed: boolean;
-  /** Printed anywhere on the resume, including inside an entry. Decides the "Not on resume" label. */
+  /** Printed anywhere on the resume, including inside an entry. Decides what "Only things not on my resume" hides. */
   onResume: boolean;
   note?: string;
   usedIn: Item[];
@@ -37,8 +35,8 @@ export interface Section {
 
 const visible = (e: Entry) => DEV || !e.draft;
 
-function build(list: Entry[], section: SectionKey, kind: string): Item[] {
-  return list.filter(visible).map((e) => ({ ...e, kind: e.kind ?? kind, section, onResume: e.onResume ?? true }));
+function build(list: Entry[], section: SectionKey): Item[] {
+  return list.filter(visible).map((e) => ({ ...e, section, onResume: e.onResume ?? true }));
 }
 
 export const { about, profile } = data;
@@ -46,10 +44,10 @@ export const { about, profile } = data;
 export const pdfName = profile.name.replace(/\s+/g, "") + "-Resume.pdf";
 
 export const sections: Section[] = [
-  { key: "education", label: "Education", items: build(data.education, "education", "Education") },
-  { key: "experience", label: "Experience", items: build(data.experience, "experience", "Experience") },
-  { key: "projects", label: "Projects", items: build(data.projects, "projects", "Project") },
-  { key: "other", label: "Certifications & Awards", items: build(data.other, "other", "Other") },
+  { key: "education", label: "Education", items: build(data.education, "education") },
+  { key: "experience", label: "Experience", items: build(data.experience, "experience") },
+  { key: "projects", label: "Projects", items: build(data.projects, "projects") },
+  { key: "other", label: "Certifications & Awards", items: build(data.other, "other") },
 ];
 
 export const getSection = (key: SectionKey) => sections.find((s) => s.key === key)!;
@@ -67,14 +65,13 @@ const resumeText = plain(
     .join(" "),
 );
 
-const normalize = (s: string | Skill, group: string): SkillItem => {
+const normalize = (s: string | Skill): SkillItem => {
   const skill: Skill = typeof s === "string" ? { name: s } : s;
   const listed = skill.listed ?? true;
   return {
     id: skillId(skill.name),
     name: skill.name,
     label: skill.label ?? skill.name,
-    group,
     listed,
     onResume: listed || resumeText.includes(plain(skill.name)),
     note: skill.note,
@@ -84,7 +81,7 @@ const normalize = (s: string | Skill, group: string): SkillItem => {
 
 export const skillGroups = data.skills.map((g) => ({
   name: g.name,
-  skills: g.skills.map((s) => normalize(s, g.name)),
+  skills: g.skills.map(normalize),
 }));
 export const allSkills: SkillItem[] = skillGroups.flatMap((g) => g.skills);
 const skillNames = new Set(allSkills.map((s) => s.name));

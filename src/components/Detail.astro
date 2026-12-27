@@ -99,7 +99,7 @@ const links = (item?.links ?? []).filter((l) => l.url || DEV);
         <>
           <h3>Links</h3>
           {links.map((l) => (
-            <p>{l.url ? <a href={l.url}>{l.label}</a> : <span class="todo">To do: add a link for {l.label}</span>}</p>
+            <p>{l.url ? <a href={l.url} target="_blank" rel="noopener">{l.label}</a> : <span class="todo">To do: add a link for {l.label}</span>}</p>
           ))}
         </>
       )}

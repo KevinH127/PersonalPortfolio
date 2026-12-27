@@ -5,8 +5,8 @@ function apply() {
   document.querySelectorAll<HTMLElement>("[data-item]").forEach((el) => {
     el.hidden = onlyExtra.checked && el.dataset.onresume === "true";
   });
-  // Hide a heading when nothing under it is left.
-  document.querySelectorAll<HTMLElement>("[data-section]").forEach((s) => {
+  // Hide a section or skill group when nothing in it is left.
+  document.querySelectorAll<HTMLElement>("[data-hide-if-empty]").forEach((s) => {
     s.hidden = !s.querySelector("[data-item]:not([hidden])");
   });
 }

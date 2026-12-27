@@ -12,12 +12,12 @@ const [right1, right2] = item.section === "education" ? [item.location, item.dat
 
 <div class="entry" data-open={item.id} data-item data-onresume={String(item.onResume)}>
   <div class="row">
-    <button class="name">{item.title}</button>
+    <h3><button class="name">{item.title}</button></h3>
     <span>{right1}</span>
   </div>
   <div class="row">
     <span>{item.subtitle}</span>
-    {item.resumeLink ? <a href={item.resumeLink.url}>{item.resumeLink.label}</a> : <span>{right2}</span>}
+    {item.resumeLink ? <a href={item.resumeLink.url} target="_blank" rel="noopener">{item.resumeLink.label}</a> : <span>{right2}</span>}
   </div>
   {item.draft && <p class="todo">(draft) Only shows in npm run dev.</p>}
   <slot />

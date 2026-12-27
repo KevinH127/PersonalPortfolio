@@ -15,8 +15,8 @@ export const profile: Profile = {
   displayName: "QiYing Kevin Huang",
   email: "hkevin16811@gmail.com",
   links: [
-    { name: "LinkedIn", label: "linkedin.com/in/kevinhunag", url: "https://www.linkedin.com/in/kevinhunag/" },
-    { name: "GitHub", label: "github.com/kevinh127", url: "https://github.com/kevinh127" },
+    { label: "linkedin.com/in/kevinhunag", url: "https://www.linkedin.com/in/kevinhunag/" },
+    { label: "github.com/kevinh127", url: "https://github.com/kevinh127" },
   ],
   resumePdf: "/resume.pdf",
   description:
@@ -27,8 +27,8 @@ export const about: About = {
   // photo: { src: "/images/me.jpg", alt: "Kevin Huang" },
   paragraphs: [
     "Hi, I'm Kevin. I'm a Computer Science student at York University in Toronto, and most recently I was a data intern at Ubineer.",
-    "I want to work with AI, automation and data, ideally as a data engineer. When I do the same tedious task a few times, I start thinking about how to automate it. I think making someone's life a little easier has a big impact, and it feels most worthwhile when a real person saves time with something I built.",
-    "I like building pipelines of all kinds: agentic, extraction and data. I enjoy breaking a big problem into steps and making them work together, tracing a bad result back to the step that caused it, and then watching the whole thing run without me. With data, I'd rather look at the evidence than guess.",
+    "I want to work with AI, automation and data, ideally as a data engineer. When I do the same tedious task a few times, I start thinking about how to automate it. I think making someone's life a little easier has a big impact, and it frees people to do the parts that need judgment. It feels most worthwhile when a real person saves time with something I built.",
+    "I like building pipelines of all kinds: agentic, extraction and data. I enjoy breaking a big problem into steps and making them work together, tracing a bad result back to the step that caused it, and then watching the whole thing run without me. With data, I like finding what people would have missed. I'd rather look at the evidence than guess, and I like that it helps someone make a better decision.",
     "ClaudeTutor is the project I've enjoyed most. I use AI to help me learn, but I was juggling different chats, re-uploading files, and making sure the AI knew what each course expected of me. That was tedious, so I automated it with an agentic workflow. I liked that I was using AI to build something that helped me work with AI even more.",
     "I like being given a clear goal and some freedom in how I reach it. That's how it worked at Ubineer, and working out my own approach helped me learn. On a team, I like to split work around what each person is good at and what they want to learn.",
   ],

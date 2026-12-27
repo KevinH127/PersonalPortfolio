@@ -7,14 +7,13 @@ import Detail from "./Detail.astro";
 import { allItems, allSkills } from "../lib/content";
 ---
 
-<div id="panel-backdrop" class="backdrop"></div>
-<aside id="panel" class="panel" role="dialog" aria-label="Details" aria-hidden="true" inert>
+<dialog id="panel" class="panel">
   <div class="panel-top">
     <button id="panel-back" hidden>Back</button>
     <button id="panel-close">Close</button>
   </div>
   <div class="panel-scroll" id="panel-content"></div>
-</aside>
+</dialog>
 
 {
   allItems.map((item) => (

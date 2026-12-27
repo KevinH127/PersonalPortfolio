@@ -38,8 +38,6 @@ export interface Entry {
   onResume?: boolean;
   /** true = only visible in `npm run dev`. Use for half-written entries. */
   draft?: boolean;
-  /** Overrides the label shown above the title in the panel, e.g. "Award". */
-  kind?: string;
   /** Link printed on the right under the dates, as in the PDF. Projects only. */
   resumeLink?: { label: string; url: string };
   /** Bullets printed on the resume. An entry that isn't on the resume shows them in its panel instead. */
@@ -73,11 +71,11 @@ export interface SkillGroup {
 export interface Profile {
   /** Name printed on the resume page, matching the PDF. */
   name: string;
-  /** Name in the site header, page titles and About page. */
+  /** Name on All work, About and in the browser tab. */
   displayName: string;
   email: string;
-  /** `name` is the short label in the site header; `label` is printed on the resume. */
-  links: { name: string; label: string; url: string }[];
+  /** Printed after the email, as in the PDF. */
+  links: { label: string; url: string }[];
   /** File in /public served by the "Download PDF" button. */
   resumePdf: string;
   /** Shown in the browser tab and search results. */

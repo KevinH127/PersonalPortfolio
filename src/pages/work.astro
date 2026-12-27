@@ -20,7 +20,7 @@ const workSections = [...sections.filter((s) => s !== education), education].fil
 
       {
         workSections.map((s) => (
-          <section data-section>
+          <section data-hide-if-empty>
             <h2>{s.label}</h2>
             {s.items.map((i) => (
               <EntryBlock item={i}>
@@ -30,11 +30,11 @@ const workSections = [...sections.filter((s) => s !== education), education].fil
           </section>
         ))
       }
-      <section data-section>
+      <section data-hide-if-empty>
         <h2>Skills</h2>
         {
           skillGroups.map((g) => (
-            <p class="skill-row" data-section>
+            <p class="skill-row" data-hide-if-empty>
               <b>{g.name}:</b>
               {g.skills.map((s) => (
                 <>

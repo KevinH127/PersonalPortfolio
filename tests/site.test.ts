@@ -48,8 +48,9 @@ test("each page links to the other two and the PDF", () => {
 
 test("the main page is only the resume and those links", () => {
   const body = parse(read("index.html")).querySelector("body")!;
-  body.querySelectorAll("nav, article.sheet, template, aside, script").forEach((el) => el.remove());
+  body.querySelectorAll("nav, article.sheet, template, dialog, script").forEach((el) => el.remove());
   assert.equal(visibleText(body.innerHTML), "");
+  assert.equal(body.querySelectorAll("img, svg, button").length, 0);
 });
 
 test("All work and About carry the name Kevin goes by", () => {
@@ -72,7 +73,7 @@ test("details don't repeat the resume's bullets", () => {
   const bullets = page.querySelectorAll("article.sheet li").map((li) => li.text.trim());
   assert.ok(bullets.length > 0);
   for (const t of page.querySelectorAll("template"))
-    for (const bullet of bullets) assert.ok(!t.innerHTML.includes(bullet), `${t.id} repeats "${bullet}"`);
+    for (const bullet of bullets) assert.ok(!t.text.includes(bullet), `${t.id} repeats "${bullet}"`);
 });
 
 test("the old /resume address sends visitors to the main page", () => {
@@ -93,7 +94,6 @@ test("every internal link leads somewhere", () => {
 
 test("the resume page says exactly what the PDF says, in the same order", async () => {
   const sheet = parse(read("index.html")).querySelector("article.sheet")!;
-  sheet.querySelectorAll('[aria-hidden="true"]').forEach((el) => el.remove());
   // A space before every tag keeps side-by-side items from running together.
   const page = words(parse(sheet.innerHTML.replace(/</g, " <")).text);
   const pdf = words(await pdfText());
