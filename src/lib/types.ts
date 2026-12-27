@@ -82,6 +82,11 @@ export interface Profile {
   description: string;
 }
 
+export interface TextBlock {
+  title: string;
+  text: string;
+}
+
 export interface About {
   greeting: string;
   intro: string;
@@ -89,9 +94,9 @@ export interface About {
   /** The strip under the introduction. `open` is the id of an entry or skill to open. */
   now: { label: string; text: string; open?: string }[];
   /** "What I like doing". */
-  likes: { title: string; text: string }[];
-  /** "Work I'm proud of": an entry's id and one line about it. */
+  likes: TextBlock[];
+  /** "Work I'm proud of": an entry's id and one of its resume bullets, word for word. */
   proudOf: { id: string; text: string }[];
   /** "More about me". */
-  more: { title: string; text: string }[];
+  more: TextBlock[];
 }

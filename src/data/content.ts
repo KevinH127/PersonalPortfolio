@@ -49,7 +49,7 @@ export const about: About = {
     },
   ],
   proudOf: [
-    { id: "ubineer-extraction", text: "Cut processing time per SEC filing from about 1 hour to 5 minutes." },
+    { id: "ubineer-extraction", text: "Cut processing time per SEC filing from about 1 hour to 5 minutes by optimizing the extraction pipeline." },
     { id: "claude-tutor", text: "Split the work across 3 Claude agents that plan lessons, teach and mark answers, and take side questions." },
     { id: "rag-support-bot", text: "Raised accuracy from 81% to 100% on a 100-question test set by resizing document chunks that were too small." },
   ],

@@ -54,7 +54,7 @@ export const getSection = (key: SectionKey) => sections.find((s) => s.key === ke
 export const allItems: Item[] = sections.flatMap((s) => s.items);
 export function getItem(id: string): Item {
   const item = allItems.find((i) => i.id === id);
-  if (!item) throw new Error(`content.ts: there's no entry with the id "${id}"`);
+  if (!item) throw new Error(`content.ts: there's no entry with the id "${id}", or it's a draft, which the finished site leaves out`);
   return item;
 }
 

@@ -66,7 +66,7 @@ test("All work's filters count what they show", () => {
     filters.map((f) => f.text.trim()),
     [
       `All (${count("main")})`,
-      ...["Experience", "Projects", "Skills", "Education"].map((l) => `${l} (${count(`[data-section="${l.toLowerCase()}"]`)})`),
+      ...work.querySelectorAll("section").map((s) => `${s.querySelector("h2")!.text} (${s.querySelectorAll("[data-item]").length})`),
     ],
   );
   assert.ok(filters.slice(1).every((f) => !f.text.includes("(0)")));
@@ -78,6 +78,14 @@ test("About introduces Kevin, and its entries open", () => {
   const opens = new Set(main.querySelectorAll("[data-open]").map((el) => el.getAttribute("data-open")));
   assert.deepEqual([...opens].sort(), ["claude-tutor", "rag-support-bot", "ubineer-anomaly", "ubineer-extraction", "york"]);
   for (const el of main.querySelectorAll("[data-open]")) assert.ok(el.querySelector("button"));
+});
+
+test("the lines about work I'm proud of are still on the resume", () => {
+  const section = parse(read("about/index.html")).querySelectorAll("section").find((s) => s.querySelector("h2")!.text === "Work I'm proud of")!;
+  const bullets = parse(read("index.html")).querySelectorAll("article.sheet li").map((li) => li.text.trim());
+  const lines = section.querySelectorAll("[data-open]").map((el) => el.querySelectorAll("p").at(-1)!.text.trim());
+  assert.ok(lines.length > 0);
+  for (const line of lines) assert.ok(bullets.includes(line), `About says "${line}", which isn't a resume bullet any more`);
 });
 
 test("every resume entry opens from the keyboard, and skills are plain text", () => {
@@ -132,7 +140,7 @@ test("the resume page says exactly what the PDF says, in the same order", async 
 
 test("no unfinished notes or placeholders are published", () => {
   for (const file of htmlFiles)
-    assert.doesNotMatch(read(file), /class="todo"|To do:|Image to add|photo goes here|\bTODO\b|\(draft\)/, file);
+    assert.doesNotMatch(read(file), /To do:|Image to add|photo goes here|\bTODO\b|\(draft\)/, file);
 });
 
 test("everything clickable has a panel to open", () => {

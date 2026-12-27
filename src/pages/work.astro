@@ -15,14 +15,13 @@ const filters = [experience, ...grids, { key: "skills", label: "Skills", items: 
   count: s.items.length,
 }));
 const total = filters.reduce((sum, f) => sum + f.count, 0);
-const join = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(", ");
-const place = (i: Item) => join(i.subtitle, i.location);
+const place = (i: Item) => [i.subtitle, i.location].filter(Boolean).join(", ");
 ---
 
 <Base title={`${profile.displayName} · All work`} page="/work">
   <main class="column web">
     <h1>All work</h1>
-    <p class="lede">Everything I've worked on, including what isn't on my resume. Click anything underlined to read more.</p>
+    <p class="lede">Everything I've worked on, including what isn't on my resume. Click a title or a skill to read more.</p>
 
     <div class="filters" role="group" aria-label="Filter">
       {
@@ -34,7 +33,7 @@ const place = (i: Item) => join(i.subtitle, i.location);
       }
       <label><input type="checkbox" id="only-extra" /> Only things not on my resume</label>
     </div>
-    <p id="nothing-extra" hidden>Everything here is on my resume.</p>
+    <div role="status"><p id="nothing-extra" hidden>Everything here is on my resume.</p></div>
 
     <section data-section="experience">
       <h2>Experience</h2>
@@ -42,7 +41,7 @@ const place = (i: Item) => join(i.subtitle, i.location);
         experience.items.map((i) => (
           <div class="dated" data-item data-onresume={String(i.onResume)}>
             <p>{i.dates}</p>
-            <EntryBox item={i} meta={place(i)} showSkills />
+            <EntryBox item={i} meta={place(i)} tools={i.skills?.join(", ")} />
           </div>
         ))
       }
@@ -55,7 +54,7 @@ const place = (i: Item) => join(i.subtitle, i.location);
           <div class="grid two">
             {s.items.map((i) => (
               <div data-item data-onresume={String(i.onResume)}>
-                <EntryBox item={i} meta={i.dates} showSkills />
+                <EntryBox item={i} meta={i.dates} tools={i.subtitle} />
               </div>
             ))}
           </div>

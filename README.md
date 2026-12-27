@@ -44,7 +44,7 @@ placeholders, and links without a `url`.
    replaces `public/resume.pdf`. Your original isn't changed. It needs `tectonic`. To use another file:
    `npm run resume -- path/to/file.tex`.
 2. Run `npm test`. If the resume page no longer matches the PDF, it shows where they differ.
-3. Update `src/data/content.ts` to match.
+3. Update `src/data/content.ts` to match, including the resume bullets quoted on About (`proudOf`).
 
 ## Phone number check
 

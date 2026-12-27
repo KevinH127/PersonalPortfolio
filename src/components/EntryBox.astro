@@ -7,9 +7,10 @@ interface Props {
   /** The italic line under the title. */
   meta: string;
   text?: string;
-  showSkills?: boolean;
+  /** The small italic line at the bottom. */
+  tools?: string;
 }
-const { item, meta, text = item.summary, showSkills = false } = Astro.props;
+const { item, meta, text = item.summary, tools } = Astro.props;
 ---
 
 <div class="box" data-open={item.id}>
@@ -17,5 +18,5 @@ const { item, meta, text = item.summary, showSkills = false } = Astro.props;
   <p class="meta">{meta}</p>
   {item.draft && <p class="todo">(draft) Only shows in npm run dev.</p>}
   <p>{text}</p>
-  {showSkills && item.skills && <p class="meta">{item.skills.join(", ")}</p>}
+  {tools && <p class="meta">{tools}</p>}
 </div>
