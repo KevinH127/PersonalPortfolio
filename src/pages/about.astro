@@ -1,0 +1,141 @@
+---
+/** About: about me, aspirations, highlights, then a pointer to the resume. */
+import Base from "../layouts/Base.astro";
+import { DEV, about, pdfName, profile } from "../lib/content";
+import "../styles/about.css";
+
+const initial = profile.preferredName.charAt(0);
+---
+
+<Base title={`${profile.displayName} · About`} page="about">
+  <main class="about">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">{profile.displayName}</p>
+        <h1>{about.greeting}</h1>
+        {about.intro.map((p) => <p class="lede">{p}</p>)}
+        <div class="cta-row">
+          <a class="btn solid big" href="/">Read my resume →</a>
+          <a class="btn big" href="/work">See all my work</a>
+        </div>
+      </div>
+      {
+        about.photo ? (
+          <img class="portrait" src={about.photo.src} alt={about.photo.alt} />
+        ) : (
+          <div class="portrait monogram" aria-hidden="true">
+            <span>{initial}</span>
+            {DEV && <small>Add a photo: set about.photo</small>}
+          </div>
+        )
+      }
+    </section>
+
+    <section class="now" aria-label="Right now">
+      {
+        about.now.map((n) =>
+          n.open ? (
+            <button class="now-item" data-open={n.open}>
+              <span class="now-label">{n.label}</span>
+              <span class="now-text">{n.text}</span>
+              <span class="arr" aria-hidden="true">→</span>
+            </button>
+          ) : (
+            <div class="now-item">
+              <span class="now-label">{n.label}</span>
+              <span class="now-text">{n.text}</span>
+            </div>
+          ),
+        )
+      }
+    </section>
+
+    {
+      about.aspirations.length > 0 && (
+        <section class="hsec">
+          <h2>What I'm working toward</h2>
+          <div class="cards3">
+            {about.aspirations.map((a) => (
+              <article class:list={["aspire", { "is-todo": !a.text }]}>
+                <h3>{a.title}</h3>
+                {a.text ? <p>{a.text}</p> : <div class="todo-box">{a.todo}</div>}
+              </article>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      about.featured.length > 0 && (
+        <section class="hsec">
+          <div class="hsec-h">
+            <h2>A few things I'm proud of</h2>
+            <span>Click one for the full story</span>
+          </div>
+          <div class="cards3">
+            {about.featured.map((i) => (
+              <div class="proud" role="button" tabindex="0" data-open={i.id}>
+                {i.stats?.[0] && (
+                  <div class="proud-stat">
+                    <b>{i.stats[0].value}</b>
+                    <span>{i.stats[0].label}</span>
+                  </div>
+                )}
+                <div class="proud-body">
+                  <span class="proud-title">{i.title}</span>
+                  <span class="proud-sub">
+                    {i.subtitle.split(",")[0]} · {i.dates}
+                  </span>
+                </div>
+                <span class="chev" aria-hidden="true">›</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      about.facts.length > 0 && (
+        <section class="hsec">
+          <h2>A bit more about me</h2>
+          <div class="cards3">
+            {about.facts.map((f) => (
+              <article class:list={["fact", { "is-todo": !f.text }]}>
+                <h3>{f.title}</h3>
+                {f.text ? <p>{f.text}</p> : <div class="todo-box">{f.todo}</div>}
+              </article>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="resume-cta">
+      <a class="mini" href="/" aria-label="Open my resume">
+        <span class="mini-name">{profile.name}</span>
+        <span class="mini-rule"></span>
+        <span class="mini-line w90"></span>
+        <span class="mini-line w70"></span>
+        <span class="mini-head"></span>
+        <span class="mini-line w95"></span>
+        <span class="mini-line w80"></span>
+        <span class="mini-line w85"></span>
+        <span class="mini-head"></span>
+        <span class="mini-line w90"></span>
+        <span class="mini-line w60"></span>
+      </a>
+      <div class="rc-text">
+        <h2>Want the one-page version?</h2>
+        <p>
+          My resume has the highlights. Every entry on it opens into more detail, so you can skim it or dig in.
+        </p>
+        <div class="cta-row">
+          <a class="btn solid big" href="/">Go to my resume →</a>
+          <a class="btn big" href={profile.resumePdf} download={pdfName}>Download PDF ↓</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

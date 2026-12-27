@@ -1,0 +1,44 @@
+---
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import Panel from "../components/Panel.astro";
+import { profile } from "../lib/content";
+
+interface Props {
+  title: string;
+  /** Which nav tab is active; also the first breadcrumb in the panel. */
+  page: "resume" | "work" | "about";
+}
+const { title, page } = Astro.props;
+const nav = [
+  { key: "resume", label: "Resume", href: "/" },
+  { key: "work", label: "All work", href: "/work" },
+  { key: "about", label: "About", href: "/about" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={profile.description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body data-root={nav.find((n) => n.key === page)!.label}>
+    <header class="site">
+      <div class="site-in">
+        <a class="brand" href="/">{profile.displayName}</a>
+        <nav class="nav" aria-label="Site">
+          {nav.map((n) => <a href={n.href} aria-current={n.key === page ? "page" : undefined}>{n.label}</a>)}
+        </nav>
+        <div class="site-links">
+          {profile.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.name} ↗</a>)}
+        </div>
+      </div>
+    </header>
+    <slot />
+    <Panel />
+  </body>
+</html>

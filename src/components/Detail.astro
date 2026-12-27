@@ -1,0 +1,154 @@
+---
+/** The content of the side panel for one entry or one skill. */
+import Badge from "./Badge.astro";
+import { DEV, isSkill, richText, skillId, type Item, type SkillItem } from "../lib/content";
+
+interface Props {
+  item?: Item;
+  skill?: SkillItem;
+}
+const { item, skill } = Astro.props;
+
+const sections = (item?.sections ?? []).filter((s) => s.bullets || s.text || (DEV && s.todo));
+const links = (item?.links ?? []).filter((l) => l.url || DEV);
+---
+
+{
+  skill && (
+    <>
+      <div class="d-eyebrow">
+        Skill · {skill.group}
+        {!skill.onResume && <Badge onResume={false} />}
+      </div>
+      <h2 class="d-title">{skill.name}</h2>
+      <div class="d-body">
+        {skill.note ? (
+          <div class="d-sec">
+            <h3>How I've used it</h3>
+            <p>{skill.note}</p>
+          </div>
+        ) : (
+          DEV && (
+            <div class="d-sec">
+              <h3>How I've used it</h3>
+              <div class="todo-box">Add a `note` to this skill in content.ts.</div>
+            </div>
+          )
+        )}
+        <div class="d-sec">
+          <h3>Used in</h3>
+          {skill.usedIn.length ? (
+            <div class="related">
+              {skill.usedIn.map((i) => (
+                <button class="rel" data-open={i.id}>
+                  <span>
+                    <b>{i.title}</b>
+                    <small>
+                      {i.kind} · {i.subtitle} · {i.dates}
+                    </small>
+                  </span>
+                  <span class="arr" aria-hidden="true">→</span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p>Part of my general toolkit. None of the entries here cover it yet.</p>
+          )}
+        </div>
+      </div>
+    </>
+  )
+}
+
+{
+  item && (
+    <>
+      <div class="d-eyebrow">
+        {item.kind}
+        <Badge onResume={item.onResume} draft={item.draft} />
+      </div>
+      <h2 class="d-title">{item.title}</h2>
+      <p class="d-sub">{item.subtitle}</p>
+      <div class="d-meta">
+        <span>{item.dates}</span>
+        {item.location && <span>{item.location}</span>}
+      </div>
+      <div class="d-body">
+        <p class="d-summary">{item.summary}</p>
+        {item.stats && (
+          <div class="stats">
+            {item.stats.map((s) => (
+              <div class="stat">
+                <b>{s.value}</b>
+                <span>{s.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        {item.image ? (
+          <img class="d-image" src={item.image.src} alt={item.image.alt} loading="lazy" />
+        ) : (
+          DEV && item.imageTodo && <div class="media-todo">Image to add: {item.imageTodo}</div>
+        )}
+        {item.bullets && item.bullets.length > 0 && (
+          <div class="d-sec">
+            <h3>What I did</h3>
+            <ul>
+              {item.bullets.map((b) => (
+                <li set:html={richText(b)} />
+              ))}
+            </ul>
+          </div>
+        )}
+        {sections.map((s) => (
+          <div class="d-sec">
+            <h3>{s.heading}</h3>
+            {s.bullets ? (
+              <ul>
+                {s.bullets.map((b) => (
+                  <li set:html={richText(b)} />
+                ))}
+              </ul>
+            ) : s.text ? (
+              <p set:html={richText(s.text)} />
+            ) : (
+              <div class="todo-box">{s.todo}</div>
+            )}
+          </div>
+        ))}
+        {item.skills && item.skills.length > 0 && (
+          <div class="d-sec">
+            <h3>Skills used</h3>
+            <div class="skill-links">
+              {item.skills.map((n) =>
+                isSkill(n) ? (
+                  <button class="skill-link" data-open={skillId(n)}>
+                    {n}
+                  </button>
+                ) : (
+                  <span class="tag">{n}</span>
+                ),
+              )}
+            </div>
+          </div>
+        )}
+        {links.length > 0 && (
+          <div class="d-sec">
+            <h3>Links</h3>
+            <div class="links">
+              {links.map((l) =>
+                l.url ? (
+                  <a href={l.url} target="_blank" rel="noopener">
+                    {l.label} ↗
+                  </a>
+                ) : (
+                  <span class="link-todo">{l.label} (add url)</span>
+                ),
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </>
+  )
+}

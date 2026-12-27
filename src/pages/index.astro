@@ -1,0 +1,112 @@
+---
+/** Main page: the one-page resume. Every entry and skill opens the side panel. */
+import Base from "../layouts/Base.astro";
+import { pdfName, profile, sections, skillGroups, richText, type Item, type Layout } from "../lib/content";
+import "../styles/resume.css";
+
+const resumeSections = sections
+  .map((s) => ({ ...s, items: s.items.filter((i) => i.onResume) }))
+  .filter((s) => s.items.length > 0);
+const resumeSkills = skillGroups
+  .map((g) => ({ ...g, skills: g.skills.filter((s) => s.listed) }))
+  .filter((g) => g.skills.length > 0);
+
+const contact: { text: string; url?: string }[] = [
+  { text: profile.email },
+  ...profile.links.map((l) => ({ text: l.label, url: l.url })),
+];
+
+/** Education puts location on row 1 and dates on row 2; jobs and projects are the other way round, as in the PDF. */
+const rightCols = (i: Item, layout: Layout) => (layout === "edu" ? [i.location, i.dates] : [i.dates, i.location]);
+---
+
+<Base title={profile.displayName} page="resume">
+  <main>
+    <div class="rtool">
+      <span class="file"><i>PDF</i> {pdfName} <small>· one page</small></span>
+      <a class="btn" href={profile.resumePdf} download={pdfName}>Download PDF ↓</a>
+    </div>
+
+    <article class="sheet">
+      <header class="head">
+        <h1>{profile.name}</h1>
+        <div class="contact">
+          {
+            contact.map((c, n) => (
+              <>
+                {n > 0 && <span class="sep" aria-hidden="true">|</span>}
+                {c.url ? (
+                  <a href={c.url} target="_blank" rel="noopener">
+                    {c.text}
+                  </a>
+                ) : (
+                  <span>{c.text}</span>
+                )}
+              </>
+            ))
+          }
+        </div>
+      </header>
+
+      {
+        resumeSections.map((s) => (
+          <section class="sec">
+            <h2>{s.label}</h2>
+            {s.items.map((i) => {
+              const [a, b] = rightCols(i, s.layout);
+              return (
+                <div class="entry" role="button" tabindex="0" data-open={i.id} aria-label={`${i.title}, ${i.subtitle}: show details`}>
+                  <div class="row r1">
+                    <span class="t">{i.title}</span>
+                    <span>{a}</span>
+                  </div>
+                  <div class="row r2">
+                    <span>{i.subtitle}</span>
+                    {s.layout === "prj" && i.resumeLink ? (
+                      <a href={i.resumeLink.url} target="_blank" rel="noopener">
+                        {i.resumeLink.label}
+                      </a>
+                    ) : (
+                      <span>{b}</span>
+                    )}
+                  </div>
+                  {i.bullets && i.bullets.length > 0 && (
+                    <ul>
+                      {i.bullets.map((bl) => (
+                        <li set:html={richText(bl)} />
+                      ))}
+                    </ul>
+                  )}
+                  <span class="chev" aria-hidden="true">›</span>
+                </div>
+              );
+            })}
+          </section>
+        ))
+      }
+
+      <section class="sec">
+        <h2>Technical Skills</h2>
+        <div class="skills">
+          {
+            resumeSkills.map((g) => (
+              <p class="skill-row">
+                <b>{g.name}:</b>
+                {g.skills.map((sk) => (
+                  <button class="chip" data-open={sk.id}>
+                    {sk.label}
+                  </button>
+                ))}
+              </p>
+            ))
+          }
+        </div>
+      </section>
+    </article>
+
+    <div class="morecta">
+      <p><b>Some of my work didn't fit on one page.</b> <span>Extra projects, roles and skills are on the full list.</span></p>
+      <a class="btn solid" href="/work">See all work →</a>
+    </div>
+  </main>
+</Base>

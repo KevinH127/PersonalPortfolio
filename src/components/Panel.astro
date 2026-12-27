@@ -1,0 +1,38 @@
+---
+/**
+ * The side panel, plus one hidden <template> per entry and skill.
+ * Any element with data-open="<id>" opens that entry; see src/scripts/panel.ts.
+ */
+import Detail from "./Detail.astro";
+import { allItems, allSkills } from "../lib/content";
+import "../styles/panel.css";
+---
+
+<div id="panel-backdrop" class="backdrop"></div>
+<aside id="panel" class="panel" aria-label="Details" aria-hidden="true" inert>
+  <div class="panel-top">
+    <button class="iconbtn" id="panel-back" hidden>← Back</button>
+    <span class="crumbs" id="panel-crumbs"></span>
+    <button class="iconbtn" id="panel-close">Close ✕</button>
+  </div>
+  <div class="panel-scroll" id="panel-content"></div>
+</aside>
+
+{
+  allItems.map((item) => (
+    <template id={`detail-${item.id}`} data-title={item.title}>
+      <Detail item={item} />
+    </template>
+  ))
+}
+{
+  allSkills.map((skill) => (
+    <template id={`detail-${skill.id}`} data-title={skill.name}>
+      <Detail skill={skill} />
+    </template>
+  ))
+}
+
+<script>
+  import "../scripts/panel.ts";
+</script>
