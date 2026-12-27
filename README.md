@@ -45,6 +45,8 @@ placeholders, and links without a `url`.
    `npm run resume -- path/to/file.tex`.
 2. Run `npm test`. If the resume page no longer matches the PDF, it shows where they differ.
 3. Update `src/data/content.ts` to match, including the resume bullets quoted on About (`proudOf`).
+4. Run `npm run dev` and compare the main page with the PDF side by side, including the space at the bottom. The tests
+   compare the words, not the spacing. The gaps are set under "the sheet" in `src/styles/site.css`.
 
 ## Phone number check
 
