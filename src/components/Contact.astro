@@ -1,9 +1,0 @@
----
-/** The contact line under the name. */
-import { profile } from "../lib/content";
----
-
-<p class="contact">
-  <a href={`mailto:${profile.email}`}>{profile.email}</a>
-  {profile.links.map((l) => <>{" | "}<a href={l.url} target="_blank" rel="noopener">{l.label}</a></>)}
-</p>

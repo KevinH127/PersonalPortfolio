@@ -1,10 +1,9 @@
 ---
 /** Main page: the one-page resume, word for word the PDF. Every entry opens the side panel. */
 import Base from "../layouts/Base.astro";
-import Contact from "../components/Contact.astro";
 import EntryBlock from "../components/EntryBlock.astro";
 import Panel from "../components/Panel.astro";
-import { profile, sections, skillGroups, richText } from "../lib/content";
+import { pdfName, profile, sections, skillGroups, richText } from "../lib/content";
 
 const resumeSections = sections
   .map((s) => ({ ...s, items: s.items.filter((i) => i.onResume) }))
@@ -15,10 +14,14 @@ const resumeSkills = skillGroups
 ---
 
 <Base title={profile.displayName} page="/">
-  <main>
+  <main class="desk">
+    <p class="pdf-link"><a href={profile.resumePdf} download={pdfName}>Download PDF</a></p>
     <article class="sheet">
       <h1>{profile.name}</h1>
-      <Contact />
+      <p class="contact">
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        {profile.links.map((l) => <>{" | "}<a href={l.url} target="_blank" rel="noopener">{l.label}</a></>)}
+      </p>
       {
         resumeSections.map((s) => (
           <section>

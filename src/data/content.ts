@@ -24,13 +24,44 @@ export const profile: Profile = {
 };
 
 export const about: About = {
+  greeting: "Hi, I'm Kevin.",
+  intro:
+    "I'm a Computer Science student at York University in Toronto, and most recently I was a data intern at Ubineer. I want to work with AI, automation and data, ideally as a data engineer.",
   // photo: { src: "/images/me.jpg", alt: "Kevin Huang" },
-  paragraphs: [
-    "Hi, I'm Kevin. I'm a Computer Science student at York University in Toronto, and most recently I was a data intern at Ubineer.",
-    "I want to work with AI, automation and data, ideally as a data engineer. When I do the same tedious task a few times, I start thinking about how to automate it. I think making someone's life a little easier has a big impact, and it frees people to do the parts that need judgment. It feels most worthwhile when a real person saves time with something I built.",
-    "I like building pipelines of all kinds: agentic, extraction and data. I enjoy breaking a big problem into steps and making them work together, tracing a bad result back to the step that caused it, and then watching the whole thing run without me. With data, I like finding what people would have missed. I'd rather look at the evidence than guess, and I like that it helps someone make a better decision.",
-    "ClaudeTutor is the project I've enjoyed most. I use AI to help me learn, but I was juggling different chats, re-uploading files, and making sure the AI knew what each course expected of me. That was tedious, so I automated it with an agentic workflow. I liked that I was using AI to build something that helped me work with AI even more.",
-    "I like being given a clear goal and some freedom in how I reach it. That's how it worked at Ubineer, and working out my own approach helped me learn. On a team, I like to split work around what each person is good at and what they want to learn.",
+  now: [
+    { label: "Studying", text: "Computer Science, York University", open: "york" },
+    { label: "Latest role", text: "Data Intern at Ubineer", open: "ubineer-anomaly" },
+    { label: "Latest project", text: "ClaudeTutor", open: "claude-tutor" },
+    { label: "Based in", text: "Toronto, ON" },
+  ],
+  likes: [
+    {
+      title: "Automating tedious work",
+      text: "When I do the same tedious task a few times, I start thinking about how to automate it. It feels most worthwhile when a real person saves time with something I built.",
+    },
+    {
+      title: "Building pipelines",
+      text: "I like building pipelines of all kinds: agentic, extraction and data. I enjoy breaking a big problem into steps, making them work together, and then watching the whole thing run without me.",
+    },
+    {
+      title: "Working with data",
+      text: "I like finding what people would have missed. I'd rather look at the evidence than guess, and I like that it helps someone make a better decision.",
+    },
+  ],
+  proudOf: [
+    { id: "ubineer-extraction", text: "Cut processing time per SEC filing from about 1 hour to 5 minutes." },
+    { id: "claude-tutor", text: "Split the work across 3 Claude agents that plan lessons, teach and mark answers, and take side questions." },
+    { id: "rag-support-bot", text: "Raised accuracy from 81% to 100% on a 100-question test set by resizing document chunks that were too small." },
+  ],
+  more: [
+    {
+      title: "The project I've enjoyed most",
+      text: "ClaudeTutor. I use AI to help me learn, but I was juggling different chats and re-uploading files. That was tedious, so I automated it with an agentic workflow.",
+    },
+    {
+      title: "How I like to work",
+      text: "I like being given a clear goal and some freedom in how I reach it. On a team, I like to split work around what each person is good at and what they want to learn.",
+    },
   ],
 };
 

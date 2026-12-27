@@ -38,24 +38,46 @@ test("no page shows a phone number", () => {
 
 const visibleText = (html: string) => parse(html.replace(/</g, " <")).text.replace(/\s+/g, " ").trim();
 
-test("each page links to the other two and the PDF", () => {
-  const links = (file: string) => parse(read(file)).querySelectorAll("nav a").map((a) => [a.text, a.getAttribute("href")]);
-  const [resume, work, about, pdf] = [["Resume", "/"], ["All work", "/work"], ["About", "/about"], ["Download PDF", "/resume.pdf"]];
-  assert.deepEqual(links("index.html"), [work, about, pdf]);
-  assert.deepEqual(links("work/index.html"), [resume, about, pdf]);
-  assert.deepEqual(links("about/index.html"), [resume, work, pdf]);
+test("every page has the top bar: Kevin's full name and the three pages, with the current one marked", () => {
+  const pages = { "index.html": "Resume", "work/index.html": "All work", "about/index.html": "About" };
+  for (const [file, current] of Object.entries(pages)) {
+    const bar = parse(read(file)).querySelector("header")!;
+    assert.deepEqual(
+      bar.querySelectorAll("a").map((a) => [a.text, a.getAttribute("href")]),
+      [["QiYing Kevin Huang", "/"], ["Resume", "/"], ["All work", "/work"], ["About", "/about"]],
+    );
+    assert.deepEqual(bar.querySelectorAll('[aria-current="page"]').map((a) => a.text), [current]);
+  }
 });
 
-test("the main page is only the resume and those links", () => {
+test("the main page is only the top bar, the resume and a PDF link", () => {
   const body = parse(read("index.html")).querySelector("body")!;
-  body.querySelectorAll("nav, article.sheet, template, dialog, script").forEach((el) => el.remove());
-  assert.equal(visibleText(body.innerHTML), "");
+  assert.equal(body.querySelector('a[href="/resume.pdf"]')?.text, "Download PDF");
+  body.querySelectorAll("header, article.sheet, template, dialog, script").forEach((el) => el.remove());
+  assert.equal(visibleText(body.innerHTML), "Download PDF");
   assert.equal(body.querySelectorAll("img, svg, button").length, 0);
 });
 
-test("All work and About carry the name Kevin goes by", () => {
-  for (const file of ["work/index.html", "about/index.html"])
-    assert.equal(parse(read(file)).querySelector("h1")?.text, "QiYing Kevin Huang", file);
+test("All work's filters count what they show", () => {
+  const work = parse(read("work/index.html"));
+  const count = (within: string) => work.querySelectorAll(`${within} [data-item]`).length;
+  const filters = work.querySelectorAll("button[data-filter]");
+  assert.deepEqual(
+    filters.map((f) => f.text.trim()),
+    [
+      `All (${count("main")})`,
+      ...["Experience", "Projects", "Skills", "Education"].map((l) => `${l} (${count(`[data-section="${l.toLowerCase()}"]`)})`),
+    ],
+  );
+  assert.ok(filters.slice(1).every((f) => !f.text.includes("(0)")));
+});
+
+test("About introduces Kevin, and its entries open", () => {
+  const main = parse(read("about/index.html")).querySelector("main")!;
+  assert.equal(main.querySelector("h1")?.text, "Hi, I'm Kevin.");
+  const opens = new Set(main.querySelectorAll("[data-open]").map((el) => el.getAttribute("data-open")));
+  assert.deepEqual([...opens].sort(), ["claude-tutor", "rag-support-bot", "ubineer-anomaly", "ubineer-extraction", "york"]);
+  for (const el of main.querySelectorAll("[data-open]")) assert.ok(el.querySelector("button"));
 });
 
 test("every resume entry opens from the keyboard, and skills are plain text", () => {
@@ -110,7 +132,7 @@ test("the resume page says exactly what the PDF says, in the same order", async 
 
 test("no unfinished notes or placeholders are published", () => {
   for (const file of htmlFiles)
-    assert.doesNotMatch(read(file), /class="todo"|To do:|Image to add|\bTODO\b|\(draft\)/, file);
+    assert.doesNotMatch(read(file), /class="todo"|To do:|Image to add|photo goes here|\bTODO\b|\(draft\)/, file);
 });
 
 test("everything clickable has a panel to open", () => {

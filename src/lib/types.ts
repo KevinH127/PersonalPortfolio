@@ -42,7 +42,7 @@ export interface Entry {
   resumeLink?: { label: string; url: string };
   /** Bullets printed on the resume. An entry that isn't on the resume shows them in its panel instead. */
   bullets?: string[];
-  /** One or two sentences at the top of the panel and under the entry on All work. */
+  /** One or two sentences at the top of the panel and on All work. */
   summary: string;
   image?: Image;
   /** Describes the image you plan to add. Shown as a placeholder in dev only. */
@@ -71,7 +71,7 @@ export interface SkillGroup {
 export interface Profile {
   /** Name printed on the resume page, matching the PDF. */
   name: string;
-  /** Name on All work, About and in the browser tab. */
+  /** Name in the top bar and the browser tab. */
   displayName: string;
   email: string;
   /** Printed after the email, as in the PDF. */
@@ -83,6 +83,15 @@ export interface Profile {
 }
 
 export interface About {
-  paragraphs: string[];
+  greeting: string;
+  intro: string;
   photo?: Image;
+  /** The strip under the introduction. `open` is the id of an entry or skill to open. */
+  now: { label: string; text: string; open?: string }[];
+  /** "What I like doing". */
+  likes: { title: string; text: string }[];
+  /** "Work I'm proud of": an entry's id and one line about it. */
+  proudOf: { id: string; text: string }[];
+  /** "More about me". */
+  more: { title: string; text: string }[];
 }

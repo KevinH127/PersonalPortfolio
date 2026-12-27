@@ -1,20 +1,68 @@
 ---
-/** About: who Kevin is, in his own words. */
+/** About: who Kevin is, with links into the work behind it. */
 import Base from "../layouts/Base.astro";
-import Contact from "../components/Contact.astro";
-import { about, profile } from "../lib/content";
+import EntryBox from "../components/EntryBox.astro";
+import Panel from "../components/Panel.astro";
+import { DEV, about, getItem, pdfName, profile } from "../lib/content";
+
+const proudOf = about.proudOf.map((p) => ({ item: getItem(p.id), text: p.text }));
 ---
 
 <Base title={`${profile.displayName} · About`} page="/about">
-  <main>
-    <article class="sheet">
-      <h1>{profile.displayName}</h1>
-      <Contact />
-      <h2>About me</h2>
-      <div class="prose">
-        {about.photo && <img src={about.photo.src} alt={about.photo.alt} />}
-        {about.paragraphs.map((p) => <p>{p}</p>)}
+  <main class="column web">
+    <div class="hero">
+      <div>
+        <h1>{about.greeting}</h1>
+        <p class="lede">{about.intro}</p>
+        <p class="lede hero-links"><a href="/">Read my resume</a> <a href="/work">See all my work</a></p>
       </div>
-    </article>
+      {about.photo && <img class="photo" src={about.photo.src} alt={about.photo.alt} />}
+      {!about.photo && DEV && <p class="photo todo">Your photo goes here</p>}
+    </div>
+
+    <div class="now">
+      {
+        about.now.map((n) => (
+          <div data-open={n.open}>
+            <p class="meta">{n.label}</p>
+            <p>{n.open ? <button class="name">{n.text}</button> : <b>{n.text}</b>}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <section>
+      <h2>What I like doing</h2>
+      <div class="grid three">
+        {about.likes.map((b) => <div class="box"><h3>{b.title}</h3><p>{b.text}</p></div>)}
+      </div>
+    </section>
+
+    <section>
+      <h2>Work I'm proud of</h2>
+      <div class="grid three">
+        {
+          proudOf.map(({ item, text }) => (
+            <EntryBox
+              item={item}
+              meta={item.section === "experience" ? `${item.subtitle}, ${item.dates}` : item.dates}
+              text={text}
+            />
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2>More about me</h2>
+      <div class="grid two">
+        {about.more.map((b) => <div class="box"><h3>{b.title}</h3><p>{b.text}</p></div>)}
+      </div>
+    </section>
+
+    <p class="lede closing">
+      Want the one-page version? <a href="/">Read my resume</a> or <a href={profile.resumePdf} download={pdfName}>download the PDF</a>.
+    </p>
   </main>
+  <Panel />
 </Base>

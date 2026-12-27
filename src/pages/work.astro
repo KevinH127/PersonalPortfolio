@@ -1,58 +1,103 @@
 ---
 /** All work: every entry and skill, including what isn't on the resume. */
 import Base from "../layouts/Base.astro";
-import Contact from "../components/Contact.astro";
-import EntryBlock from "../components/EntryBlock.astro";
+import EntryBox from "../components/EntryBox.astro";
 import Panel from "../components/Panel.astro";
-import { getSection, profile, sections, skillGroups } from "../lib/content";
+import { allSkills, getSection, profile, sections, skillGroups, type Item } from "../lib/content";
 
+const experience = getSection("experience");
 const education = getSection("education");
-const workSections = [...sections.filter((s) => s !== education), education].filter((s) => s.items.length > 0);
+const grids = sections.filter((s) => s !== experience && s !== education && s.items.length > 0);
+
+const filters = [experience, ...grids, { key: "skills", label: "Skills", items: allSkills }, education].map((s) => ({
+  key: s.key,
+  label: s.label,
+  count: s.items.length,
+}));
+const total = filters.reduce((sum, f) => sum + f.count, 0);
+const join = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(", ");
+const place = (i: Item) => join(i.subtitle, i.location);
 ---
 
 <Base title={`${profile.displayName} · All work`} page="/work">
-  <main>
-    <article class="sheet">
-      <h1>{profile.displayName}</h1>
-      <Contact />
-      <p>This is everything, including work that isn't on my resume. Click anything underlined to read more.</p>
-      <label class="only"><input type="checkbox" id="only-extra" /> Only things not on my resume</label>
+  <main class="column web">
+    <h1>All work</h1>
+    <p class="lede">Everything I've worked on, including what isn't on my resume. Click anything underlined to read more.</p>
 
+    <div class="filters" role="group" aria-label="Filter">
       {
-        workSections.map((s) => (
-          <section data-hide-if-empty>
-            <h2>{s.label}</h2>
-            {s.items.map((i) => (
-              <EntryBlock item={i}>
-                <p>{i.summary}</p>
-              </EntryBlock>
-            ))}
-          </section>
+        [{ key: "all", label: "All", count: total }, ...filters].map((f) => (
+          <button data-filter={f.key} aria-pressed={f.key === "all" ? "true" : "false"}>
+            {f.label} (<span>{f.count}</span>)
+          </button>
         ))
       }
-      <section data-hide-if-empty>
-        <h2>Skills</h2>
+      <label><input type="checkbox" id="only-extra" /> Only things not on my resume</label>
+    </div>
+    <p id="nothing-extra" hidden>Everything here is on my resume.</p>
+
+    <section data-section="experience">
+      <h2>Experience</h2>
+      {
+        experience.items.map((i) => (
+          <div class="dated" data-item data-onresume={String(i.onResume)}>
+            <p>{i.dates}</p>
+            <EntryBox item={i} meta={place(i)} showSkills />
+          </div>
+        ))
+      }
+    </section>
+
+    {
+      grids.map((s) => (
+        <section data-section={s.key}>
+          <h2>{s.label}</h2>
+          <div class="grid two">
+            {s.items.map((i) => (
+              <div data-item data-onresume={String(i.onResume)}>
+                <EntryBox item={i} meta={i.dates} showSkills />
+              </div>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <section data-section="skills">
+      <h2>Skills</h2>
+      <div class="skill-lists">
         {
           skillGroups.map((g) => (
-            <p class="skill-row" data-hide-if-empty>
-              <b>{g.name}:</b>
-              {g.skills.map((s) => (
-                <>
-                  {" "}
-                  <span class="comma" data-item data-onresume={String(s.onResume)}>
+            <div data-group>
+              <h3>{g.name}</h3>
+              <ul>
+                {g.skills.map((s) => (
+                  <li data-item data-onresume={String(s.onResume)}>
                     <button class="skill" data-open={s.id}>{s.name}</button>
-                  </span>
-                </>
-              ))}
-            </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))
         }
-      </section>
-    </article>
+      </div>
+    </section>
+
+    <section data-section="education">
+      <h2>Education</h2>
+      {
+        education.items.map((i) => (
+          <div class="dated" data-item data-onresume={String(i.onResume)}>
+            <p>{i.dates}</p>
+            <EntryBox item={i} meta={place(i)} />
+          </div>
+        ))
+      }
+    </section>
   </main>
   <Panel />
 </Base>
 
 <script>
-  import "../scripts/only-extra.ts";
+  import "../scripts/filters.ts";
 </script>

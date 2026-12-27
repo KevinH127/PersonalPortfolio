@@ -52,6 +52,11 @@ export const sections: Section[] = [
 
 export const getSection = (key: SectionKey) => sections.find((s) => s.key === key)!;
 export const allItems: Item[] = sections.flatMap((s) => s.items);
+export function getItem(id: string): Item {
+  const item = allItems.find((i) => i.id === id);
+  if (!item) throw new Error(`content.ts: there's no entry with the id "${id}"`);
+  return item;
+}
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const skillId = (name: string) => `skill-${slugify(name)}`;

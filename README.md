@@ -4,7 +4,7 @@ A portfolio that looks like a resume PDF, built with [Astro](https://astro.build
 
 - **`/`** is the one-page resume, set like the PDF. Clicking an entry opens a side panel with more detail.
 - **`/work`** lists everything: the resume entries plus projects, roles and skills that didn't fit on one page.
-- **`/about`** is a few paragraphs about me.
+- **`/about`** introduces me and points to the work behind it.
 - Each panel has its own link: `yoursite.com/#rag-support-bot` opens that entry directly.
 
 ## Run it
@@ -26,7 +26,7 @@ are built from it.
 | Field | What it does |
 | --- | --- |
 | `bullets` | Printed on the resume. An entry that isn't on the resume shows them in its panel instead. |
-| `summary` | First paragraph of the panel, and the text under the entry on All work. |
+| `summary` | First paragraph of the panel, and its text on All work. |
 | `sections` | Extra panel blocks: `bullets`, `text`, or a `todo` note to yourself. |
 | `image` | `{ src: "/images/file.png", alt: "..." }`. Put the file in `public/images/`. |
 | `skills` | Skill names to cross-link. They must match names in the `skills` list. |
@@ -65,8 +65,8 @@ src/lib/content.ts       defaults, drafts, skill cross-links
 src/pages/index.astro    resume (main page)
 src/pages/about.astro    About
 src/pages/work.astro     All work
-src/components/          entry, detail view, panel, contact line
-src/scripts/             panel and the All work checkbox
+src/components/          entry (on the resume, in a box), detail view, panel
+src/scripts/             panel and the All work filters
 src/styles/site.css      all styling
 src/fonts/               Latin Modern, the resume PDF's typeface
 scripts/update-resume.ts npm run resume

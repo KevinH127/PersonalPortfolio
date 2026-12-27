@@ -1,11 +1,10 @@
 ---
-/** The page around every sheet: head, and the plain links above it. */
+/** The head and top bar shared by every page. */
 import "../styles/site.css";
-import { pdfName, profile } from "../lib/content";
+import { profile } from "../lib/content";
 
 interface Props {
   title: string;
-  /** The page being shown; it's left out of the links. */
   page: "/" | "/work" | "/about";
 }
 const { title, page } = Astro.props;
@@ -26,10 +25,14 @@ const pages = [
     <title>{title}</title>
   </head>
   <body>
-    <nav class="links-above" aria-label="Site">
-      {pages.filter((p) => p.href !== page).map((p) => <a href={p.href}>{p.label}</a>)}
-      <a href={profile.resumePdf} download={pdfName}>Download PDF</a>
-    </nav>
+    <header class="top-bar">
+      <div class="column">
+        <a class="full-name" href="/">{profile.displayName}</a>
+        <nav aria-label="Site">
+          {pages.map((p) => <a href={p.href} aria-current={p.href === page ? "page" : undefined}>{p.label}</a>)}
+        </nav>
+      </div>
+    </header>
     <slot />
   </body>
 </html>
