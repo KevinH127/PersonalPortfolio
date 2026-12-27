@@ -1,0 +1,93 @@
+/* Every page is a sheet of paper set like the resume PDF: black on white, one typeface. */
+@font-face { font-family: "Latin Modern Roman"; src: url("../fonts/lmroman10-regular.otf") format("opentype"); font-display: swap; }
+@font-face { font-family: "Latin Modern Roman"; src: url("../fonts/lmroman10-bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Latin Modern Roman"; src: url("../fonts/lmroman10-italic.otf") format("opentype"); font-style: italic; font-display: swap; }
+
+:root {
+  --highlight: #fff9d6;
+  --edge: 0 0 3px rgba(0, 0, 0, 0.35);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+html.panel-open { overflow: hidden; }
+body {
+  margin: 0;
+  padding: 14px max(12px, env(safe-area-inset-right, 0px)) 40px max(12px, env(safe-area-inset-left, 0px));
+  background: #d9d9d9;
+  color: #000;
+  font: 15.4px/1.24 "Latin Modern Roman", "Times New Roman", Times, serif;
+}
+p, h1, h2, h3, ul { margin: 0; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button { all: unset; cursor: pointer; }
+:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+
+/* links above the sheet */
+.links-above { max-width: 898px; margin: 0 auto 12px; display: flex; gap: 20px; }
+.links-above a:last-child { margin-left: auto; }
+
+/* the sheet, in the PDF's proportions */
+.sheet { max-width: 898px; min-height: 1162px; margin: 0 auto; padding: 60px 58px; background: #fff; box-shadow: var(--edge); }
+.sheet h1 { font-size: 33px; line-height: 1.2; text-align: center; }
+.sheet h2 { font-size: 18px; border-bottom: 1px solid #000; margin: 14px 0 6px; padding-bottom: 3px; }
+.sheet ul, .panel ul { padding-left: 1.4em; }
+.sheet ul { margin-top: 3px; }
+.sheet li { margin: 2px 0; }
+.contact { margin: 4px 0 6px; text-align: center; }
+.contact a, .row a { text-decoration: none; }
+.contact a:hover, .row a:hover { text-decoration: underline; }
+
+/* one entry */
+.entry { margin-bottom: 9px; cursor: pointer; }
+.entry:hover, .entry.is-open { background: var(--highlight); box-shadow: 0 0 0 5px var(--highlight); }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 16px; }
+.row + .row { font-style: italic; }
+.name { font-weight: 700; }
+.name, .skill { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.skill:hover, .skill.is-open { background: var(--highlight); }
+
+/* All work and About */
+.prose { line-height: 1.45; }
+.prose p { margin-top: 12px; max-width: 46em; }
+.prose img { float: right; width: 170px; margin: 12px 0 12px 24px; }
+.only { display: block; margin-top: 12px; }
+.skill-row { margin-bottom: 3px; line-height: 1.5; }
+.comma:has(~ .comma:not([hidden]))::after { content: ","; }
+
+/* details panel */
+.backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.25); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.backdrop.show { opacity: 1; pointer-events: auto; }
+.panel {
+  position: fixed; inset: 0 0 0 auto; width: min(580px, 100%); display: flex; flex-direction: column; background: #fff;
+  box-shadow: var(--edge); transform: translateX(100%); visibility: hidden; transition: transform 0.2s ease, visibility 0s 0.2s; line-height: 1.4;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) 0;
+}
+.panel.show { transform: none; visibility: visible; transition: transform 0.2s ease; }
+.panel-top { display: flex; padding: 14px 30px; }
+.panel-top button { text-decoration: underline; padding: 4px 0; }
+#panel-close { margin-left: auto; }
+.panel-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 6px 30px 40px; }
+.panel h2 { font-size: 21px; line-height: 1.2; margin-bottom: 4px; }
+.panel h3 { font-size: 16px; border-bottom: 1px solid #000; margin: 18px 0 6px; padding-bottom: 2px; }
+.panel li { margin: 3px 0; }
+.panel .lead { margin-top: 12px; }
+.panel img { margin-top: 14px; }
+
+/* notes to yourself, dev only */
+.todo { border: 1px dashed #777; padding: 6px 10px; margin-top: 8px; color: #555; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; line-height: 1.35; }
+  .sheet { padding: 26px 18px; min-height: 0; }
+  .sheet h1 { font-size: 28px; }
+  .prose img { width: 110px; }
+  .panel-top, .panel-scroll { padding-inline: 18px; }
+  .name, .skill, .links-above a { padding-block: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel, .backdrop { transition: none !important; }
+}

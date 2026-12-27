@@ -13,7 +13,6 @@ import type { About, Entry, Profile, SkillGroup } from "../lib/types";
 export const profile: Profile = {
   name: "QiYing Huang",
   displayName: "QiYing Kevin Huang",
-  preferredName: "Kevin",
   email: "hkevin16811@gmail.com",
   links: [
     { name: "LinkedIn", label: "linkedin.com/in/kevinhunag", url: "https://www.linkedin.com/in/kevinhunag/" },
@@ -25,44 +24,14 @@ export const profile: Profile = {
 };
 
 export const about: About = {
-  greeting: "Hi, I'm Kevin.",
-  intro: [
-    "I'm a Computer Science student at York University in Toronto. When I do the same tedious task a few times, I start thinking about how to automate it.",
-    "I like building pipelines of all kinds: agentic, extraction and data. I enjoy breaking a big problem into steps, tracing a bad result back to the step that caused it, and then watching the whole thing run without me.",
-  ],
   // photo: { src: "/images/me.jpg", alt: "Kevin Huang" },
-  now: [
-    { label: "Studying", text: "BSc Computer Science, York University", open: "york" },
-    { label: "Latest role", text: "Data Intern at Ubineer", open: "ubineer-anomaly" },
-    { label: "Latest build", text: "ClaudeTutor", open: "claude-tutor" },
-    { label: "Based in", text: "Toronto, ON" },
+  paragraphs: [
+    "Hi, I'm Kevin. I'm a Computer Science student at York University in Toronto, and most recently I was a data intern at Ubineer.",
+    "I want to work with AI, automation and data, ideally as a data engineer. When I do the same tedious task a few times, I start thinking about how to automate it. I think making someone's life a little easier has a big impact, and it feels most worthwhile when a real person saves time with something I built.",
+    "I like building pipelines of all kinds: agentic, extraction and data. I enjoy breaking a big problem into steps and making them work together, tracing a bad result back to the step that caused it, and then watching the whole thing run without me. With data, I'd rather look at the evidence than guess.",
+    "ClaudeTutor is the project I've enjoyed most. I use AI to help me learn, but I was juggling different chats, re-uploading files, and making sure the AI knew what each course expected of me. That was tedious, so I automated it with an agentic workflow. I liked that I was using AI to build something that helped me work with AI even more.",
+    "I like being given a clear goal and some freedom in how I reach it. That's how it worked at Ubineer, and working out my own approach helped me learn. On a team, I like to split work around what each person is good at and what they want to learn.",
   ],
-  aspirations: [
-    {
-      title: "Work with AI, automation and data",
-      text: "Ideally as a data engineer, building agentic, extraction and data pipelines.",
-    },
-    {
-      title: "Save real people time",
-      text: "Making someone's life a little easier has a big impact, and it frees people to do the parts that need judgment. It feels most worthwhile when a real person saves time with something I built.",
-    },
-    {
-      title: "Find what people would have missed",
-      text: "I'd rather look at the evidence than guess, and I like that it helps someone make a better decision.",
-    },
-  ],
-  facts: [
-    {
-      title: "The project I've enjoyed most",
-      text: "ClaudeTutor. I use AI to help me learn, but I was juggling different chats and re-uploading files, so I automated it. I liked using AI to build something that helps me work with AI even more.",
-    },
-    {
-      title: "How I like to work",
-      text: "Give me a clear goal and some freedom in how I reach it. On a team, I like to split work around what each person is good at and what they want to learn.",
-    },
-    { title: "Outside of code", todo: "Hobbies, sports, music, anything you'd talk about over coffee." },
-  ],
-  featured: ["ubineer-extraction", "claude-tutor", "rag-support-bot"],
 };
 
 export const education: Entry[] = [
@@ -95,22 +64,16 @@ export const experience: Entry[] = [
       "Supplied anomaly results to Deep Dive, Ubineer's paid SEC insights product for investment managers.",
     ],
     summary:
-      "My second term at Ubineer. I built a pipeline that scans years of company metrics from SEC filings and flags unusual values, so people spend less time reviewing each company by hand.",
-    stats: [
-      { value: "~92%", label: "Less manual review per company" },
-      { value: "250+", label: "KPI groups scanned" },
-      { value: "10 yrs", label: "Of metrics behind the checks" },
-      { value: "25+", label: "Companies analyzed" },
-    ],
+      "My second term at Ubineer. I built a pipeline with Python and an LLM that scans years of company metrics from SEC filings and flags unusual values, so people spend less time reviewing each company by hand.",
     imageTodo: "Pipeline diagram: SEC filings → KPIs → anomaly checks → Deep Dive",
     sections: [
       {
-        heading: "Deciding what counts as unusual",
-        text: "I analyzed past operational and guidance metrics across a range of companies, then designed rule-based threshold checks from what I found. The pipeline covers both operational and guidance KPIs.",
+        heading: "How it decides what is unusual",
+        text: "I analyzed past operational and guidance metrics across a range of companies, then designed rule-based threshold checks from what I found. It covers both operational and guidance KPIs.",
       },
       {
         heading: "Where the results go",
-        text: "They feed Deep Dive, Ubineer's pay-per-insight product, which surfaces overlooked signals in SEC filings for buy-side investment managers.",
+        text: "They go into Deep Dive, Ubineer's pay-per-insight product, which surfaces overlooked signals in SEC filings for buy-side investment managers.",
       },
     ],
     skills: ["Python", "Vertex AI", "GCP", "Anomaly detection"],
@@ -129,12 +92,6 @@ export const experience: Entry[] = [
     ],
     summary:
       "My first term at Ubineer. I led a 2-person team that turned the company's guidance-metrics pipeline into one that extracts operational metrics from 8-K filings.",
-    stats: [
-      { value: "1 hr → 5 min", label: "Processing time per filing" },
-      { value: "1,000+", label: "8-K filings processed" },
-      { value: "300+", label: "Metrics per filing" },
-      { value: "~10%", label: "Fewer LLM tokens" },
-    ],
     imageTodo: "Before / after timing chart, or extraction pipeline diagram",
     sections: [
       {
@@ -178,33 +135,29 @@ export const projects: Entry[] = [
       "Designed custom MCP tools that let the teaching agent show slides and record results.",
     ],
     summary:
-      "Turns a course syllabus, slides and textbooks into a structured lesson plan, then teaches it one concept at a time. I built it because juggling chats and re-uploading files to study with AI was tedious.",
-    stats: [
-      { value: "1 evening", label: "From idea to working version" },
-      { value: "3", label: "Specialized Claude agents" },
-    ],
+      "A workflow that turns a course syllabus, slides and textbooks into a lesson plan, then teaches it one concept at a time. I built it because juggling chats and re-uploading files to study with AI was tedious.",
     imageTodo: "Screenshot of a lesson, or a diagram of the three agents",
     sections: [
       {
         heading: "The three agents",
         bullets: [
-          "**Reader:** builds and revises the lesson plan.",
-          "**Teacher:** runs the lessons and marks answers.",
-          "**Side chat:** answers side questions using the lesson's context, without altering it.",
+          "A reader builds and revises the plan.",
+          "A teacher runs lessons and marks answers.",
+          "A side-chat agent answers questions using the lesson's context without altering it.",
         ],
       },
       {
-        heading: "Design choices",
+        heading: "How it works",
         bullets: [
-          "Opus does the teaching; Sonnet handles document reading and side questions.",
-          "Custom MCP tools let the teacher display slides, record results and advance lessons, while the app enforces the lesson sequence.",
-          "Shared file-based memory carries the plan and progress between sessions.",
-          "No plan takes effect until a person approves it.",
+          "I used Opus for teaching, and Sonnet for reading documents and side questions.",
+          "The teacher uses custom MCP tools to display slides, record results and advance lessons. The app enforces the lesson order.",
+          "The plan and progress are saved in shared files, so it picks up where it left off.",
+          "A person has to approve a plan before it takes effect.",
         ],
       },
       {
-        heading: "Testing it",
-        text: "I tested it with real university course materials. That led me to add drawn diagrams, photo answers, interactive visuals and changing the lesson plan by prompt.",
+        heading: "Building and testing it",
+        text: "I went from idea to working version in one evening and tested it with real university course materials. From using it, I added drawn diagrams, photo answers, interactive visuals and changing the lesson plan by prompt.",
       },
     ],
     links: [{ label: "GitHub", url: "https://github.com/kevinh127/ClaudeTutor" }],
@@ -222,21 +175,15 @@ export const projects: Entry[] = [
       "Replaced a prompt-only bot with a 3-stage Python, pgvector and Ollama pipeline to fit more documentation.",
     ],
     summary:
-      "A support bot for a small business that finds the relevant documentation first, then answers from it. Questions the docs don't cover go to staff, so it doesn't make up an answer.",
-    stats: [
-      { value: "81% → 100%", label: "Accuracy, 100-question test" },
-      { value: "~75%", label: "Questions automated" },
-      { value: "~8", label: "Customer chats a day" },
-      { value: "3", label: "Pipeline stages" },
-    ],
+      "A support bot for a small business that finds the relevant documentation first, then answers from it. Questions with no supporting documentation go to staff, so the bot doesn't make up an answer.",
     imageTodo: "Chat screenshot or RAG pipeline diagram",
     sections: [
       {
-        heading: "Why the old bot fell short",
+        heading: "The old bot",
         text: "It was prompt-only, and it couldn't fit enough documentation into its prompt to answer accurately.",
       },
       {
-        heading: "The chunking fix",
+        heading: "Fixing weak answers",
         text: "When early answers were weak, I inspected the top-k retrieval results and found the document chunks were too fragmented. I resized them to return fuller context without overloading the prompt.",
       },
     ],
@@ -254,10 +201,6 @@ export const projects: Entry[] = [
       "Wrote a Selenium scraper to collect the price data and standardized it with Pandas and NumPy.",
     ],
     summary: "An LSTM model that predicts daily stock prices, along with the scraper that collects its data.",
-    stats: [
-      { value: "30%", label: "Lower MSE" },
-      { value: "5 yrs", label: "Of daily price data" },
-    ],
     imageTodo: "Predicted vs. actual price chart",
     sections: [
       {
@@ -279,7 +222,7 @@ export const projects: Entry[] = [
     subtitle: "Astro, TypeScript, CSS",
     dates: "2026",
     summary:
-      "The site you're on: a one-page resume where every entry opens into the full story, plus a page for everything else.",
+      "This site. It shows my resume, and clicking an entry opens more detail.",
     imageTodo: "Screenshot of the site",
     skills: ["Git"],
   },

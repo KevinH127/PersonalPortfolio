@@ -1,16 +1,14 @@
 /**
  * Side panel behaviour.
- * - Click (or Enter/Space on) anything with data-open="<id>" to open that entry's panel.
+ * - Click anything with data-open="<id>" to open that entry's panel.
  * - Links inside the panel open nested entries; "Back" walks back through them.
  * - The open entry is mirrored in the URL hash, so yoursite.com/#rag-support-bot opens it directly.
  */
 const panel = document.getElementById("panel")!;
 const backdrop = document.getElementById("panel-backdrop")!;
 const content = document.getElementById("panel-content")!;
-const crumbs = document.getElementById("panel-crumbs")!;
 const backBtn = document.getElementById("panel-back")!;
 const closeBtn = document.getElementById("panel-close")!;
-const rootLabel = document.body.dataset.root ?? "Resume";
 
 let stack: string[] = [];
 let returnFocusTo: HTMLElement | null = null;
@@ -34,7 +32,6 @@ function render() {
   if (!tpl) return;
   content.replaceChildren(tpl.content.cloneNode(true));
   content.scrollTop = 0;
-  crumbs.textContent = [rootLabel, ...stack.map((i) => template(i)?.dataset.title ?? i)].join(" / ");
   backBtn.hidden = stack.length < 2;
   markOpen(id);
   setHash(id);
@@ -88,12 +85,7 @@ document.addEventListener("click", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") return close();
-  const t = e.target as HTMLElement;
-  if ((e.key === "Enter" || e.key === " ") && t.matches('[role="button"][data-open]')) {
-    e.preventDefault();
-    t.click();
-  }
+  if (e.key === "Escape") close();
 });
 
 function openFromHash() {

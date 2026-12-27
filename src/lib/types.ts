@@ -16,11 +16,6 @@ export interface DetailSection {
   todo?: string;
 }
 
-export interface Stat {
-  value: string;
-  label: string;
-}
-
 export interface Image {
   /** Path under /public, e.g. "/images/rag-bot.png" */
   src: string;
@@ -47,11 +42,10 @@ export interface Entry {
   kind?: string;
   /** Link printed on the right under the dates, as in the PDF. Projects only. */
   resumeLink?: { label: string; url: string };
-  /** Bullets printed on the resume. Also shown in the panel under "What I did". */
+  /** Bullets printed on the resume. An entry that isn't on the resume shows them in its panel instead. */
   bullets?: string[];
-  /** One or two sentences at the top of the panel and on All work cards. */
+  /** One or two sentences at the top of the panel and under the entry on All work. */
   summary: string;
-  stats?: Stat[];
   image?: Image;
   /** Describes the image you plan to add. Shown as a placeholder in dev only. */
   imageTodo?: string;
@@ -81,8 +75,6 @@ export interface Profile {
   name: string;
   /** Name in the site header, page titles and About page. */
   displayName: string;
-  /** What people call you; used on the About page. */
-  preferredName: string;
   email: string;
   /** `name` is the short label in the site header; `label` is printed on the resume. */
   links: { name: string; label: string; url: string }[];
@@ -92,24 +84,7 @@ export interface Profile {
   description: string;
 }
 
-/** A block of About page text. `todo` is a note to yourself, shown only in `npm run dev`. */
-export interface TextBlock {
-  title: string;
-  text?: string;
-  todo?: string;
-}
-
 export interface About {
-  greeting: string;
-  /** One or two short paragraphs under the greeting. */
-  intro: string[];
+  paragraphs: string[];
   photo?: Image;
-  /** Short "right now" facts. `open` is an entry or skill id; clicking opens its panel. */
-  now: { label: string; text: string; open?: string }[];
-  /** What you're working toward. */
-  aspirations: TextBlock[];
-  /** Things about you outside the resume. */
-  facts: TextBlock[];
-  /** Entry ids to feature as "things I'm proud of". Each shows its first stat. */
-  featured: string[];
 }

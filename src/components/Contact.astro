@@ -1,0 +1,9 @@
+---
+/** The contact line under the name. */
+import { profile } from "../lib/content";
+const contact = [{ label: profile.email, url: `mailto:${profile.email}` }, ...profile.links];
+---
+
+<p class="contact">
+  {contact.map((c, n) => <>{n > 0 && " | "}<a href={c.url}>{c.label}</a></>)}
+</p>

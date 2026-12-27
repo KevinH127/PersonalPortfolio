@@ -3,13 +3,12 @@
  * fills defaults, drops drafts on the live site, and cross-links skills with the entries that use them.
  */
 import * as data from "../data/content";
-import type { Entry, Skill, TextBlock } from "./types";
+import type { Entry, Skill } from "./types";
 
 /** True in `npm run dev`: drafts, todo notes and image placeholders are shown. */
 export const DEV = import.meta.env.DEV;
 
 export type SectionKey = "education" | "experience" | "projects" | "other";
-export type Layout = "edu" | "exp" | "prj";
 
 export interface Item extends Entry {
   kind: string;
@@ -33,7 +32,6 @@ export interface SkillItem {
 export interface Section {
   key: SectionKey;
   label: string;
-  layout: Layout;
   items: Item[];
 }
 
@@ -43,15 +41,15 @@ function build(list: Entry[], section: SectionKey, kind: string): Item[] {
   return list.filter(visible).map((e) => ({ ...e, kind: e.kind ?? kind, section, onResume: e.onResume ?? true }));
 }
 
-export const profile = data.profile;
+export const { about, profile } = data;
 /** Name the resume PDF gets when a visitor downloads it. */
 export const pdfName = profile.name.replace(/\s+/g, "") + "-Resume.pdf";
 
 export const sections: Section[] = [
-  { key: "education", label: "Education", layout: "edu", items: build(data.education, "education", "Education") },
-  { key: "experience", label: "Experience", layout: "exp", items: build(data.experience, "experience", "Experience") },
-  { key: "projects", label: "Projects", layout: "prj", items: build(data.projects, "projects", "Project") },
-  { key: "other", label: "Certifications & Awards", layout: "exp", items: build(data.other, "other", "Other") },
+  { key: "education", label: "Education", items: build(data.education, "education", "Education") },
+  { key: "experience", label: "Experience", items: build(data.experience, "experience", "Experience") },
+  { key: "projects", label: "Projects", items: build(data.projects, "projects", "Project") },
+  { key: "other", label: "Certifications & Awards", items: build(data.other, "other", "Other") },
 ];
 
 export const getSection = (key: SectionKey) => sections.find((s) => s.key === key)!;
@@ -109,16 +107,3 @@ const escapeHtml = (s: string) =>
 
 /** Escapes text and turns **bold** into <b>bold</b>. */
 export const richText = (s: string) => escapeHtml(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
-
-/* ---------- about page ---------- */
-const keepBlock = (b: TextBlock) => Boolean(b.text || (DEV && b.todo));
-const knownIds = new Set([...allItems.map((i) => i.id), ...allSkills.map((s) => s.id)]);
-for (const id of [...data.about.featured, ...data.about.now.flatMap((n) => (n.open ? [n.open] : []))])
-  if (!knownIds.has(id)) console.warn(`content.ts: about links to "${id}", which isn't an entry or skill id.`);
-
-export const about = {
-  ...data.about,
-  aspirations: data.about.aspirations.filter(keepBlock),
-  facts: data.about.facts.filter(keepBlock),
-  featured: data.about.featured.flatMap((id) => allItems.filter((i) => i.id === id)),
-};

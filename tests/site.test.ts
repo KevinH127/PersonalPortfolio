@@ -36,14 +36,43 @@ test("no page shows a phone number", () => {
   for (const file of htmlFiles) assert.doesNotMatch(read(file), PHONE, file);
 });
 
-test("the resume is the main page, with All work and About beside it", () => {
-  const home = parse(read("index.html"));
-  assert.ok(home.querySelector("article.sheet"), "/ should show the resume");
+const visibleText = (html: string) => parse(html.replace(/</g, " <")).text.replace(/\s+/g, " ").trim();
+
+test("each page links to the other two and the PDF", () => {
+  const links = (file: string) => parse(read(file)).querySelectorAll("nav a").map((a) => [a.text, a.getAttribute("href")]);
+  const [resume, work, about, pdf] = [["Resume", "/"], ["All work", "/work"], ["About", "/about"], ["Download PDF", "/resume.pdf"]];
+  assert.deepEqual(links("index.html"), [work, about, pdf]);
+  assert.deepEqual(links("work/index.html"), [resume, about, pdf]);
+  assert.deepEqual(links("about/index.html"), [resume, work, pdf]);
+});
+
+test("the main page is only the resume and those links", () => {
+  const body = parse(read("index.html")).querySelector("body")!;
+  body.querySelectorAll("nav, article.sheet, template, aside, script").forEach((el) => el.remove());
+  assert.equal(visibleText(body.innerHTML), "");
+});
+
+test("All work and About carry the name Kevin goes by", () => {
+  for (const file of ["work/index.html", "about/index.html"])
+    assert.equal(parse(read(file)).querySelector("h1")?.text, "QiYing Kevin Huang", file);
+});
+
+test("every resume entry opens from the keyboard, and skills are plain text", () => {
+  const sheet = parse(read("index.html")).querySelector("article.sheet")!;
+  const opens = sheet.querySelectorAll("[data-open]");
   assert.deepEqual(
-    home.querySelectorAll("header nav a").map((a) => [a.text, a.getAttribute("href")]),
-    [["Resume", "/"], ["All work", "/work"], ["About", "/about"]],
+    opens.map((el) => el.getAttribute("data-open")),
+    ["york", "ubineer-anomaly", "ubineer-extraction", "claude-tutor", "rag-support-bot", "stocks-predictor"],
   );
-  assert.equal(home.querySelector("header .brand")?.text, "QiYing Kevin Huang");
+  for (const el of opens) assert.ok(el.querySelector("button"), `${el.getAttribute("data-open")} has no button`);
+});
+
+test("details don't repeat the resume's bullets", () => {
+  const page = parse(read("index.html"));
+  const bullets = page.querySelectorAll("article.sheet li").map((li) => li.text.trim());
+  assert.ok(bullets.length > 0);
+  for (const t of page.querySelectorAll("template"))
+    for (const bullet of bullets) assert.ok(!t.innerHTML.includes(bullet), `${t.id} repeats "${bullet}"`);
 });
 
 test("the old /resume address sends visitors to the main page", () => {
@@ -81,7 +110,7 @@ test("the resume page says exactly what the PDF says, in the same order", async 
 
 test("no unfinished notes or placeholders are published", () => {
   for (const file of htmlFiles)
-    assert.doesNotMatch(read(file), /todo-box|media-todo|link-todo|is-todo|\bTODO\b|Draft · dev only|Coming soon|Add a photo/, file);
+    assert.doesNotMatch(read(file), /class="todo"|To do:|Image to add|\bTODO\b|\(draft\)/, file);
 });
 
 test("everything clickable has a panel to open", () => {
@@ -96,14 +125,14 @@ test("everything clickable has a panel to open", () => {
 
 test("work that left the resume is on All work only, and labels tell the truth", async () => {
   const work = parse(read("work/index.html"));
-  const extras = work.querySelectorAll('[data-onresume="false"]').map((el) => el.querySelector(".wc-title, b")!.text);
+  const extras = work.querySelectorAll('[data-onresume="false"]').map((el) => el.querySelector("button")!.text);
   assert.ok(extras.includes("Database Developer Assistant"));
   assert.ok(extras.includes("MongoDB"));
 
   const plain = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
   const resume = plain(await pdfText());
   for (const el of work.querySelectorAll("[data-onresume]")) {
-    const name = el.querySelector(".wc-title, b")!.text;
+    const name = el.querySelector("button")!.text;
     const label = el.getAttribute("data-onresume") === "true";
     assert.equal(label, resume.includes(plain(name)), `"${name}" is labelled ${label ? "on" : "not on"} the resume, which is wrong`);
   }

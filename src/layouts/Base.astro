@@ -1,19 +1,18 @@
 ---
-import "@fontsource-variable/inter";
-import "../styles/global.css";
-import Panel from "../components/Panel.astro";
-import { profile } from "../lib/content";
+/** The page around every sheet: head, and the plain links above it. */
+import "../styles/site.css";
+import { pdfName, profile } from "../lib/content";
 
 interface Props {
   title: string;
-  /** Which nav tab is active; also the first breadcrumb in the panel. */
-  page: "resume" | "work" | "about";
+  /** The page being shown; it's left out of the links. */
+  page: "/" | "/work" | "/about";
 }
 const { title, page } = Astro.props;
-const nav = [
-  { key: "resume", label: "Resume", href: "/" },
-  { key: "work", label: "All work", href: "/work" },
-  { key: "about", label: "About", href: "/about" },
+const pages = [
+  { label: "Resume", href: "/" },
+  { label: "All work", href: "/work" },
+  { label: "About", href: "/about" },
 ];
 ---
 
@@ -26,19 +25,11 @@ const nav = [
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
-  <body data-root={nav.find((n) => n.key === page)!.label}>
-    <header class="site">
-      <div class="site-in">
-        <a class="brand" href="/">{profile.displayName}</a>
-        <nav class="nav" aria-label="Site">
-          {nav.map((n) => <a href={n.href} aria-current={n.key === page ? "page" : undefined}>{n.label}</a>)}
-        </nav>
-        <div class="site-links">
-          {profile.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.name} ↗</a>)}
-        </div>
-      </div>
-    </header>
+  <body>
+    <nav class="links-above" aria-label="Site">
+      {pages.filter((p) => p.href !== page).map((p) => <a href={p.href}>{p.label}</a>)}
+      <a href={profile.resumePdf} download={pdfName}>Download PDF</a>
+    </nav>
     <slot />
-    <Panel />
   </body>
 </html>

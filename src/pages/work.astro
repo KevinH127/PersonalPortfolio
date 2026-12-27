@@ -1,182 +1,55 @@
 ---
-/** All work: everything, including what isn't on the resume. Every card opens the side panel. */
+/** All work: every entry and skill, including what isn't on the resume. */
 import Base from "../layouts/Base.astro";
-import Badge from "../components/Badge.astro";
-import { DEV, allSkills, getSection, profile, skillGroups, type Item } from "../lib/content";
-import "../styles/work.css";
+import Contact from "../components/Contact.astro";
+import EntryBlock from "../components/EntryBlock.astro";
+import Panel from "../components/Panel.astro";
+import { getSection, profile, sections, skillGroups } from "../lib/content";
 
-const experience = getSection("experience").items;
-const projects = getSection("projects").items;
-const other = [...getSection("education").items, ...getSection("other").items];
-
-const filters = [
-  { key: "all", label: "All", count: experience.length + projects.length + allSkills.length + other.length },
-  { key: "experience", label: "Experience", count: experience.length },
-  { key: "projects", label: "Projects", count: projects.length },
-  { key: "skills", label: "Skills", count: allSkills.length },
-  { key: "other", label: "Education & more", count: other.length },
-];
-const topTags = (i: Item) => (i.skills ?? []).slice(0, 5);
+const education = getSection("education");
+const workSections = [...sections.filter((s) => s !== education), education].filter((s) => s.items.length > 0);
 ---
 
-<Base title={`${profile.displayName} · All work`} page="work">
-  <main class="work">
-    <div class="work-hero">
-      <h1>Everything I've worked on</h1>
-      <p>
-        The resume is the short version. This is the full list: every role, project and skill, including the ones that
-        didn't fit on one page. Click anything to read more.
-      </p>
-    </div>
+<Base title={`${profile.displayName} · All work`} page="/work">
+  <main>
+    <article class="sheet">
+      <h1>{profile.displayName}</h1>
+      <Contact />
+      <p>This is everything, including work that isn't on my resume. Click anything underlined to read more.</p>
+      <label class="only"><input type="checkbox" id="only-extra" /> Only things not on my resume</label>
 
-    <div class="filters" role="group" aria-label="Filter">
       {
-        filters.map((f) => (
-          <button class="fbtn" data-filter={f.key} aria-pressed={f.key === "all" ? "true" : "false"}>
-            {f.label}
-            <small>{f.count}</small>
-          </button>
+        workSections.map((s) => (
+          <section data-section>
+            <h2>{s.label}</h2>
+            {s.items.map((i) => (
+              <EntryBlock item={i}>
+                <p>{i.summary}</p>
+              </EntryBlock>
+            ))}
+          </section>
         ))
       }
-      <label class="only"><input type="checkbox" id="only-extra" /> Only things not on my resume</label>
-    </div>
-
-    <section class="wsec" data-wsec="experience">
-      <div class="wsec-h"><h2>Experience</h2><span data-count="roles"></span></div>
-      <div class="tl">
-        {
-          experience.map((i, n) => (
-            <div
-              class:list={["tl-item", { "is-first": n === 0, "is-last": n === experience.length - 1, "draft-item": i.draft }]}
-              data-item
-              data-onresume={String(i.onResume)}
-            >
-              <div class="when">{i.dates}</div>
-              <div class="rail" />
-              <div class:list={["wcard", { "is-draft": i.draft }]} role="button" tabindex="0" data-open={i.id}>
-                <div class="wc-top">
-                  <span class="wc-title">{i.title}</span>
-                  <Badge onResume={i.onResume} draft={i.draft} />
-                </div>
-                <div class="wc-sub">
-                  {i.subtitle}
-                  {i.location && ` · ${i.location}`}
-                </div>
-                <p class="wc-sum">{i.summary}</p>
-                {topTags(i).length > 0 && (
-                  <div class="tags">
-                    {topTags(i).map((t) => (
-                      <span class="tag">{t}</span>
-                    ))}
-                  </div>
-                )}
-                <span class="chev" aria-hidden="true">›</span>
-              </div>
-            </div>
-          ))
-        }
-      </div>
-      <p class="empty" hidden>Everything here is already on the resume.</p>
-    </section>
-
-    <section class="wsec" data-wsec="projects">
-      <div class="wsec-h"><h2>Projects</h2><span data-count="projects"></span></div>
-      <div class="pgrid">
-        {
-          projects.map((i) => (
-            <div
-              class:list={["pcard", { "is-draft": i.draft }]}
-              role="button"
-              tabindex="0"
-              data-open={i.id}
-              data-item
-              data-onresume={String(i.onResume)}
-            >
-              {i.image ? (
-                <img src={i.image.src} alt={i.image.alt} loading="lazy" />
-              ) : (
-                DEV && i.imageTodo && <div class="media-todo">Image to add: {i.imageTodo}</div>
-              )}
-              <div class="pc-body">
-                <div class="wc-top">
-                  <span class="wc-title">{i.title}</span>
-                  <Badge onResume={i.onResume} draft={i.draft} />
-                </div>
-                <div class="wc-sub">{i.dates}</div>
-                <p class="wc-sum">{i.summary}</p>
-                {topTags(i).length > 0 && (
-                  <div class="tags">
-                    {topTags(i).map((t) => (
-                      <span class="tag">{t}</span>
-                    ))}
-                  </div>
-                )}
-              </div>
-              <span class="chev" aria-hidden="true">›</span>
-            </div>
-          ))
-        }
-      </div>
-      <p class="empty" hidden>Everything here is already on the resume.</p>
-    </section>
-
-    <section class="wsec" data-wsec="skills">
-      <div class="wsec-h">
-        <h2>Skills</h2><span class="legend"><i></i> Not on resume</span>
-      </div>
-      <div class="sgroups">
+      <section data-section>
+        <h2>Skills</h2>
         {
           skillGroups.map((g) => (
-            <div class="sgroup" data-group>
-              <h3>{g.name}</h3>
-              <div class="sgrid">
-                {g.skills.map((s) => (
-                  <button class="stile" data-open={s.id} data-item data-onresume={String(s.onResume)}>
-                    <b>{s.name}</b>
-                    <span>{s.usedIn.length ? `Used in ${s.usedIn.length}` : "General toolkit"}</span>
-                    {!s.onResume && <i class="xdot" title="Not on resume" />}
-                    {!s.onResume && <span class="sr-only">Not on resume</span>}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <p class="skill-row" data-section>
+              <b>{g.name}:</b>
+              {g.skills.map((s) => (
+                <span class="comma" data-item data-onresume={String(s.onResume)}>
+                  <button class="skill" data-open={s.id}>{s.name}</button>
+                </span>
+              ))}
+            </p>
           ))
         }
-      </div>
-      <p class="empty" hidden>Everything here is already on the resume.</p>
-    </section>
-
-    <section class="wsec" data-wsec="other">
-      <div class="wsec-h"><h2>Education & more</h2><span data-count="items"></span></div>
-      <div class="ogrid">
-        {
-          other.map((i) => (
-            <div
-              class:list={["wcard", { "is-draft": i.draft }]}
-              role="button"
-              tabindex="0"
-              data-open={i.id}
-              data-item
-              data-onresume={String(i.onResume)}
-            >
-              <div class="wc-top">
-                <span class="wc-title">{i.title}</span>
-                <Badge onResume={i.onResume} draft={i.draft} />
-              </div>
-              <div class="wc-sub">
-                {i.subtitle} · {i.dates}
-              </div>
-              <p class="wc-sum">{i.summary}</p>
-              <span class="chev" aria-hidden="true">›</span>
-            </div>
-          ))
-        }
-      </div>
-      <p class="empty" hidden>Everything here is already on the resume.</p>
-    </section>
+      </section>
+    </article>
   </main>
+  <Panel />
 </Base>
 
 <script>
-  import "../scripts/filters.ts";
+  import "../scripts/only-extra.ts";
 </script>
