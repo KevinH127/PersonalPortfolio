@@ -44,7 +44,7 @@ button { all: unset; cursor: pointer; }
 /* one entry */
 .entry { margin-bottom: 9px; cursor: pointer; }
 .entry:hover, .entry.is-open { background: var(--highlight); box-shadow: 0 0 0 5px var(--highlight); }
-.row { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 16px; }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 16px; }
 .row + .row { font-style: italic; }
 .name { font-weight: 700; }
 .name, .skill { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -56,6 +56,7 @@ button { all: unset; cursor: pointer; }
 .prose img { float: right; width: 170px; margin: 12px 0 12px 24px; }
 .only { display: block; margin-top: 12px; }
 .skill-row { margin-bottom: 3px; line-height: 1.5; }
+.comma { white-space: nowrap; }
 .comma:has(~ .comma:not([hidden]))::after { content: ","; }
 
 /* details panel */

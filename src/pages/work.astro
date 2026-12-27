@@ -37,9 +37,12 @@ const workSections = [...sections.filter((s) => s !== education), education].fil
             <p class="skill-row" data-section>
               <b>{g.name}:</b>
               {g.skills.map((s) => (
-                <span class="comma" data-item data-onresume={String(s.onResume)}>
-                  <button class="skill" data-open={s.id}>{s.name}</button>
-                </span>
+                <>
+                  {" "}
+                  <span class="comma" data-item data-onresume={String(s.onResume)}>
+                    <button class="skill" data-open={s.id}>{s.name}</button>
+                  </span>
+                </>
               ))}
             </p>
           ))
